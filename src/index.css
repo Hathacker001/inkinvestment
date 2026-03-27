@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Deep navy primary */
+    --background: 220 40% 7%;
+    --foreground: 36 14% 90%;
+
+    /* Cards - slightly lighter navy */
+    --card: 220 35% 10%;
+    --card-foreground: 36 14% 90%;
+
+    --popover: 220 35% 10%;
+    --popover-foreground: 36 14% 90%;
+
+    /* Warm stone accent */
+    --primary: 36 14% 90%;
+    --primary-foreground: 220 40% 7%;
+
+    --secondary: 220 25% 14%;
+    --secondary-foreground: 36 14% 80%;
+
+    --muted: 220 20% 16%;
+    --muted-foreground: 220 10% 50%;
+
+    /* Platinum accent */
+    --accent: 0 0% 75%;
+    --accent-foreground: 220 40% 7%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 20% 16%;
+    --input: 220 20% 16%;
+    --ring: 36 14% 90%;
+
+    --radius: 0.5rem;
+
+    /* Custom tokens */
+    --navy-deep: 220 40% 7%;
+    --navy-mid: 220 35% 12%;
+    --stone: 36 14% 90%;
+    --stone-muted: 36 10% 70%;
+    --platinum: 0 0% 75%;
+    --success: 152 60% 45%;
+    --warning: 38 92% 50%;
+
+    --sidebar-background: 220 40% 5%;
+    --sidebar-foreground: 36 14% 80%;
+    --sidebar-primary: 36 14% 90%;
+    --sidebar-primary-foreground: 220 40% 7%;
+    --sidebar-accent: 220 30% 12%;
+    --sidebar-accent-foreground: 36 14% 90%;
+    --sidebar-border: 220 20% 14%;
+    --sidebar-ring: 36 14% 90%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Satoshi', sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .font-satoshi {
+    font-family: 'Satoshi', sans-serif;
+  }
+
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .text-stone-warm {
+    color: hsl(var(--stone));
+  }
+
+  .text-platinum {
+    color: hsl(var(--platinum));
+  }
+
+  .text-stone-muted {
+    color: hsl(var(--stone-muted));
+  }
+
+  .bg-navy-deep {
+    background-color: hsl(var(--navy-deep));
+  }
+
+  .bg-navy-mid {
+    background-color: hsl(var(--navy-mid));
+  }
+
+  .text-success {
+    color: hsl(var(--success));
+  }
+
+  .bg-success {
+    background-color: hsl(var(--success));
+  }
+
+  .border-navy {
+    border-color: hsl(var(--border));
+  }
+
+  /* Scroll reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  /* Stagger delays */
+  .stagger-1 { transition-delay: 80ms; }
+  .stagger-2 { transition-delay: 160ms; }
+  .stagger-3 { transition-delay: 240ms; }
+  .stagger-4 { transition-delay: 320ms; }
+  .stagger-5 { transition-delay: 400ms; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--navy-deep));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+
+/* Login animation */
+@keyframes zoomReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.8) perspective(800px) rotateX(5deg);
+    filter: blur(12px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) perspective(800px) rotateX(0deg);
+    filter: blur(0);
+  }
+}
+
+.animate-zoom-reveal {
+  animation: zoomReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes spiralBg {
+  0% { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(360deg) scale(1.1); }
+}
+
+.animate-spiral {
+  animation: spiralBg 60s linear infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(233, 229, 222, 0.05); }
+  50% { box-shadow: 0 0 40px rgba(233, 229, 222, 0.1); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
